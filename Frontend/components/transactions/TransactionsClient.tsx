@@ -61,6 +61,11 @@ export default function TransactionsClient() {
     }
   };
 
+  const handleUpdate = (updated: Transaction) => {
+    setTransactions((prev) => prev.map((t) => t.id === updated.id ? { ...t, ...updated } : t));
+    setSelected(updated);
+  };
+
   const handleDelete = async (id: string) => {
     if (!confirm("Hapus transaksi ini?")) return;
     try {
@@ -193,6 +198,7 @@ export default function TransactionsClient() {
           loadingDetail={loadingDetail}
           onClose={() => setSelected(null)}
           onDelete={handleDelete}
+          onUpdate={handleUpdate}
         />
       )}
     </div>

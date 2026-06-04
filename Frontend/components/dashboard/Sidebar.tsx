@@ -31,10 +31,13 @@ const bottomItems = [
 ];
 
 interface Props {
-  onClose?: () => void;
+  onClose?:   () => void;
+  userName?:  string;
+  userEmail?: string;
 }
 
-export default function Sidebar({ onClose }: Props) {
+export default function Sidebar({ onClose, userName, userEmail }: Props) {
+  const firstName = userName?.split(" ")[0] || "...";
   const pathname = usePathname();
 
   return (
@@ -109,11 +112,11 @@ export default function Sidebar({ onClose }: Props) {
         {/* User info */}
         <div className="flex items-center gap-3 px-3 py-3 mt-1 bg-slate-50 rounded-xl">
           <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-semibold text-sm shrink-0">
-            K
+            {firstName[0]?.toUpperCase() || "?"}
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-slate-900 truncate">Kresna</p>
-            <p className="text-xs text-slate-400 truncate">kresnayuda29@gmail.com</p>
+            <p className="text-sm font-medium text-slate-900 truncate">{firstName}</p>
+            <p className="text-xs text-slate-400 truncate">{userEmail || "..."}</p>
           </div>
         </div>
       </div>

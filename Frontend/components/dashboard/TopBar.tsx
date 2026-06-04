@@ -4,9 +4,11 @@ import { Bell, Search, Menu } from "lucide-react";
 
 interface Props {
   onMenuClick: () => void;
+  userName?:   string;
 }
 
-export default function TopBar({ onMenuClick }: Props) {
+export default function TopBar({ onMenuClick, userName }: Props) {
+  const firstName = userName?.split(" ")[0] || "";
   const now = new Date();
   const greeting =
     now.getHours() < 12 ? "Selamat pagi" :
@@ -32,7 +34,7 @@ export default function TopBar({ onMenuClick }: Props) {
         <div className="min-w-0">
           <p className="text-xs text-slate-400 hidden sm:block truncate">{dateStr}</p>
           <h2 className="text-sm sm:text-base font-semibold text-slate-900 truncate">
-            {greeting}, Kresna! 👋
+            {greeting}{firstName ? `, ${firstName}` : ""}! 👋
           </h2>
         </div>
       </div>
@@ -67,9 +69,9 @@ export default function TopBar({ onMenuClick }: Props) {
         {/* Avatar */}
         <button className="flex items-center gap-2 pl-1 pr-2 sm:pr-3 py-1 rounded-xl hover:bg-slate-50 transition-colors">
           <div className="w-7 h-7 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold text-xs shrink-0">
-            K
+            {firstName ? firstName[0].toUpperCase() : "?"}
           </div>
-          <span className="text-sm font-medium text-slate-700 hidden md:block">Kresna</span>
+          <span className="text-sm font-medium text-slate-700 hidden md:block">{firstName || "..."}</span>
         </button>
       </div>
     </header>

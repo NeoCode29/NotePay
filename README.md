@@ -8,6 +8,23 @@ saran finansial berdasarkan pola belanja.
 
 ---
 
+## Model & Dataset
+
+Model yang sudah dilatih dan dataset tersedia di Google Drive:
+
+**[Download Model & Dataset (Google Drive)](https://drive.google.com/drive/folders/1tk9cKByiITKZMtpv1Bp29fOlvC69Be0a?usp=drive_link)**
+
+| File | Keterangan |
+|---|---|
+| `yolo/best.pt` | Model YOLOv8n-OBB — deteksi region struk |
+| `crnn/inference_model.keras` | Model CRNN+CTC — text recognition |
+| `classifier/classifier_model.keras` | Model Classifier — kategorisasi item |
+| `dataset/` | Dataset struk Indonesia (foto + labels.csv) |
+
+> Model juga tersedia di Hugging Face Hub: [`NeoCode77/notepay-models`](https://huggingface.co/NeoCode77/notepay-models)
+
+---
+
 ## Struktur Repo
 
 ```

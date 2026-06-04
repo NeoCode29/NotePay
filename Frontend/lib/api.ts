@@ -250,6 +250,19 @@ export interface Transaction {
   updated_at?:      string;
 }
 
+export async function apiUpdateTransaction(id: string, data: {
+  nama_toko?: string;
+  tanggal?:   string;
+  total?:     number;
+  kategori?:  string;
+  notes?:     string;
+}) {
+  const res  = await apiFetch(`/transactions/${id}`, { method: "PUT", body: JSON.stringify(data) });
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.message ?? "Gagal update transaksi");
+  return json.data as Transaction;
+}
+
 export async function apiGetTransaction(id: string) {
   const res  = await apiFetch(`/transactions/${id}`);
   const json = await res.json();
